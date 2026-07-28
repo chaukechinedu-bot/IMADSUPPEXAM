@@ -1,12 +1,16 @@
 package com.example.partyprepapp
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.textfield.TextInputLayout
 
 class MainActivity : AppCompatActivity() {
 
@@ -23,9 +27,10 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         val edtItem = findViewById<EditText>(R.id.edtItem)
-        val edtCategory = findViewById<EditText>(R.id.edtItem)
+        val edtCategory = findViewById<EditText>(R.id.edtCategory)
         val edtQuantity = findViewById<EditText>(R.id.edtQuantity)
-        val edtComment =  findViewById<EditText>(R.id.edtComment)
+        val edtComment = findViewById<EditText>(R.id.edtComments)
+
 
         val txtTotal = findViewById<TextView>(R.id.txtTotal)
 
@@ -62,7 +67,7 @@ class MainActivity : AppCompatActivity() {
 
                 itemNames.add(edtItem.text.toString())
                 categories.add(edtCategory.text.toString())
-                quantities.add(edtQuantity.text.toString())
+                quantities.add(edtQuantity.text.toString().toInt())
                 comments.add(edtComment.text.toString())
 
                 calculateTotal(txtTotal)
@@ -83,21 +88,10 @@ class MainActivity : AppCompatActivity() {
 
             intent.putStringArrayListExtra("names", itemNames)
             intent.putStringArrayListExtra("categories", categories)
-            intent.putStringArrayListExtra("quantities", quantities)
+            intent.putIntegerArrayListExtra("quantities", quantities)
             intent.putStringArrayListExtra("comments", comments)
 
             startActivity(intent)
-        }
-        fun calculateTotal(textView: TextView){
-
-            var total =0
-
-            for (i in quantities){
-
-                total += i
-
-            }
-            textView.text = "Total Items: $total"
         }
 
 
@@ -109,7 +103,17 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        
+
+    }
+    private fun calculateTotal(textView: TextView){
+        var total =0
+
+        for (i in quantities){
+
+            total += i
+
+        }
+        textView.text = "Total Items: $total"
     }
 
 }
