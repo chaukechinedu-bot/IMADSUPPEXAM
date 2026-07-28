@@ -109,4 +109,19 @@ If a field is empty, the app displays a Toast message asking the user to complet
 ## Author
 # Gezani Chauke
 
-Developed by **Your Name** for the Party Prep Tracker assignment.
+## AI Disclosure:
+
+#Title: Chat GPT
+ Portions of this assignment were developed with the assistance of OpenAI's ChatGPT (GPT-5.5). The AI tool was used to generate code examples, explain Kotlin programming concepts, and improve documentation
+#purpose:Used for brainstorming
+
+#Date: 28 july 2026
+
+
+Harvard Reference
+
+OpenAI. (2026) ChatGPT (GPT-5.5) [Large language model]. Available at: https://chatgpt.com/ (Accessed: 28 July 2026).
+
+Harvard Reference
+
+OpenAI. (2026) ChatGPT (GPT-5.5) [Large language model]. Available at: https://chatgpt.com/ (Accessed: 28 July 2026).
